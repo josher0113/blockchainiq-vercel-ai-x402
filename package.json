@@ -1,0 +1,20 @@
+{
+  "name": "blockchainiq-vercel-ai-x402",
+  "version": "0.1.0",
+  "private": false,
+  "type": "module",
+  "description": "A guarded Vercel AI SDK tool for Blockchain IQ's x402 market brief on Base.",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node example.mjs"
+  },
+  "dependencies": {
+    "@x402/evm": "^2.28.0",
+    "@x402/fetch": "^2.28.0",
+    "ai": "^6.0.0",
+    "viem": "^2.38.0",
+    "zod": "^4.1.0"
+  }
+}

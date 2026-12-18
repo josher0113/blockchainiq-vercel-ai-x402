@@ -3,7 +3,9 @@ import { z } from 'zod';
 import { wrapFetchWithPayment, x402Client, decodePaymentResponseHeader } from '@x402/fetch';
 import { ExactEvmScheme } from '@x402/evm/exact/client';
 import { BRIEF_URL, BASE_NETWORK, assertTrustedBriefPayment } from './payment-guard.mjs';
+import { buildBriefSummary } from './market-summary.mjs';
 export { BRIEF_URL, BASE_NETWORK, USDC_BASE, SELLER_PAY_TO, BRIEF_AMOUNT, assertTrustedBriefPayment } from './payment-guard.mjs';
+export { buildBriefSummary } from './market-summary.mjs';
 
 /**
  * Create one fixed, guarded Vercel AI SDK tool. The caller owns the signer and
@@ -43,8 +45,10 @@ export function createBlockchainIqTools({ account, fetchImpl = fetch } = {}) {
         if (!response.ok) throw new Error(`Blockchain IQ returned HTTP ${response.status}; no successful data response.`);
         const receipt = decodePaymentResponseHeader(response.headers.get('payment-response'));
         if (!receipt?.transaction) throw new Error('Paid response did not include a transaction receipt.');
+        const data = await response.json();
         return {
-          data: await response.json(),
+          summary: buildBriefSummary(data),
+          data,
           receipt: {
             network: receipt.network,
             payer: receipt.payer,
